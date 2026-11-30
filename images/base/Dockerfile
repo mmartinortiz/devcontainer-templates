@@ -1,5 +1,5 @@
 # Pulls the static uv/uvx binaries from Astral's distroless image.
-ARG UV_IMAGE_TAG=0.13.8
+ARG UV_IMAGE_TAG=0.13.9
 FROM ghcr.io/astral-sh/uv:${UV_IMAGE_TAG} AS uv
 
 FROM mcr.microsoft.com/devcontainers/base:ubuntu
@@ -10,17 +10,17 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu
 ARG UV_IMAGE_TAG
 ARG STARSHIP_VERSION=1.27.0
 ARG PREK_VERSION=0.5.11
-ARG OPENCODE_VERSION=2.3.0
+ARG OPENCODE_VERSION=2.4.0
 # sha512 of the per-arch npm tarballs, from `dist.integrity` of
 # `@opencode/cli-linux-{x64,arm64}` (SRI format, base64). Verified at build time.
-ARG OPENCODE_SHA512_X64=8T3K8L6Nd4fSG5BSgofqhmIDQ1ZvzDZZ2J7bFVB9RK1d5Hjqh24IcxgbcwpgGKkdvItrayi4Rl+wrSmhl17FFg==
-ARG OPENCODE_SHA512_ARM64=1IF1NQFD5mdZ7NcU81UifdYAVKEDAP/J07ylbgE4ZATminS7pOn5SOXVzyOkuN1WLcDzXunkju0hw8hug48wTg==
-ARG DELTA_VERSION=0.20.1
+ARG OPENCODE_SHA512_X64=mH7h8HAuSMH+ggFY1ogihbQy1xLMX1L7fE96iqRTV9c0H6apPoTbPgEJKV0qbJGy60p3jBsMvmeMVw67SoZCrw==
+ARG OPENCODE_SHA512_ARM64=WETgGGnHDZUhDYSrhHuoSZXaOSS3RAMhiqEDSyb1l0uNoqjdW+vFc95aoCgpHq8nH8gdQTOL8/vfoeUKKc6rag==
+ARG DELTA_VERSION=0.22.0
 # sha256 of the per-arch release tarballs, from the GitHub release's asset `digest`
 # field. Verified at build time. Starship needs no pin: upstream publishes a `.sha256`
 # sidecar next to each asset, fetched and checked at build time instead.
-ARG DELTA_SHA256_AMD64=50f08c879f84c81ceb220e476491a7f492d2c9c671e79918cc44badf961a6240
-ARG DELTA_SHA256_ARM64=da7f4338f593572ff426ae153e0870e2fdc72729416eff551b40cdeb67940db8
+ARG DELTA_SHA256_AMD64=10d20fd7b7e0350e7996ff191a68bfd52093a2361c72b08f6fa10b31dd6782ce
+ARG DELTA_SHA256_ARM64=9f462d3ffb74d188964f2f0c408619f1d63f60425f87f3dce83bab0db1c71313
 
 # OCI labels: bake the exact tool versions into the image so they're inspectable without
 # pulling and running each binary's --version (`docker inspect <image>` or GHCR's package page).
