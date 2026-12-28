@@ -38,11 +38,11 @@ The image also carries an `org.opencontainers.image.description` describing the 
 
 | Arg               | Default  | Purpose                                                        |
 | ----------------- | -------- | --------------------------------------------------------------- |
-| `UV_IMAGE_TAG`    | `0.13.15` | Tag of `ghcr.io/astral-sh/uv` to copy the `uv`/`uvx` binaries from |
-| `STARSHIP_VERSION`| `1.28.0` | Starship GitHub release version to install (without the `v` prefix) |
-| `PREK_VERSION`    | `0.6.1`  | `prek` version to install from PyPI; leave empty to install the latest |
-| `OPENCODE_VERSION`| `2.5.1` | opencode version to install from the `@opencode/cli-linux-*` npm packages |
-| `DELTA_VERSION`   | `0.23.0` | delta GitHub release version to install (release tags have no `v` prefix) |
+| `UV_IMAGE_TAG`    | `0.14.0` | Tag of `ghcr.io/astral-sh/uv` to copy the `uv`/`uvx` binaries from |
+| `STARSHIP_VERSION`| `1.28.1` | Starship GitHub release version to install (without the `v` prefix) |
+| `PREK_VERSION`    | `0.6.2`  | `prek` version to install from PyPI; leave empty to install the latest |
+| `OPENCODE_VERSION`| `2.6.6` | opencode version to install from the `@opencode/cli-linux-*` npm packages |
+| `DELTA_VERSION`   | `0.25.0` | delta GitHub release version to install (release tags have no `v` prefix) |
 
 Build locally, e.g. to bump Starship:
 

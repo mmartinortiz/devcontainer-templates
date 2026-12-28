@@ -1,5 +1,5 @@
 # Pulls the static uv/uvx binaries from Astral's distroless image.
-ARG UV_IMAGE_TAG=0.13.15
+ARG UV_IMAGE_TAG=0.14.0
 FROM ghcr.io/astral-sh/uv:${UV_IMAGE_TAG} AS uv
 
 FROM mcr.microsoft.com/devcontainers/base:ubuntu
@@ -8,19 +8,19 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu
 # UV_IMAGE_TAG has no default here: it's only used below to label the image with the
 # same value used to select the uv builder stage's FROM tag above.
 ARG UV_IMAGE_TAG
-ARG STARSHIP_VERSION=1.28.0
-ARG PREK_VERSION=0.6.1
-ARG OPENCODE_VERSION=2.5.1
+ARG STARSHIP_VERSION=1.28.1
+ARG PREK_VERSION=0.6.2
+ARG OPENCODE_VERSION=2.6.6
 # sha512 of the per-arch npm tarballs, from `dist.integrity` of
 # `@opencode/cli-linux-{x64,arm64}` (SRI format, base64). Verified at build time.
-ARG OPENCODE_SHA512_X64=U0NG5ofVscMnoZoDas9NUfZ+6dDc26Tm1yhBBpcR2LioteLzy4dyKjxYVFTFjS0UinqiKLn0iJfbDzG4XUONjg==
-ARG OPENCODE_SHA512_ARM64=2CZ0V0Fd5be4B1K+eh9B8UISg+LxifXlwsiOMGCCgZswYeqVrPLu7XbXA0+WYk/sAAC6sydUer8YJxoEJJwMpA==
-ARG DELTA_VERSION=0.23.0
+ARG OPENCODE_SHA512_X64=Hf7kfkEGVWB4DVRNYoVuGv6kGZXOeRmyeQQEoRJC1Y8ucGrxjlrdIg5TH8ovSnjq1v/y3PBG3lQolvMNbyVjwA==
+ARG OPENCODE_SHA512_ARM64=fRVjNMeXr2wWKay90Zb31FAZQmTawM3Izwd3jOMA/FB2cF1zqfHd9ScaC6udfoay2drUxFhXqHGzj4y7P7OcrQ==
+ARG DELTA_VERSION=0.25.0
 # sha256 of the per-arch release tarballs, from the GitHub release's asset `digest`
 # field. Verified at build time. Starship needs no pin: upstream publishes a `.sha256`
 # sidecar next to each asset, fetched and checked at build time instead.
-ARG DELTA_SHA256_AMD64=eca9c305f0164bc51413f68aa0722c5bf9d879881fe006a65464ff4325519f26
-ARG DELTA_SHA256_ARM64=372f3247b8a53201f254a914afebf168e56428d2bb4a2066c6cdf917c6a2ba21
+ARG DELTA_SHA256_AMD64=a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752
+ARG DELTA_SHA256_ARM64=116f1fc17f8eb68a41c2fb80222b6a5ff6c864403b224b7da71eb98264df6db8
 
 # OCI labels: bake the exact tool versions into the image so they're inspectable without
 # pulling and running each binary's --version (`docker inspect <image>` or GHCR's package page).
